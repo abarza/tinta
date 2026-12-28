@@ -1,0 +1,50 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tinta • Taller de serigrafía</title>
+<style>
+*{box-sizing:border-box}body{background:#202221;color:#ebece7;margin:0;font:13px Arial,sans-serif}main{padding:14px;overflow:auto;height:100vh}h1{font-size:24px;margin:0 0 12px;letter-spacing:-1px}small{color:#b7bdb8;font-size:11px}section{padding:12px 0;border-top:1px solid #454844}h2{font-size:11px;color:#c5e88b;letter-spacing:1px;margin:0 0 9px}button,input,select{font:inherit;background:#373a38;color:#eee;border:1px solid #50534e;padding:7px;border-radius:5px;margin:2px 1px;max-width:100%}button{cursor:pointer}button:hover{background:#565a55}button.go{background:#cbef8d;color:#19230c;font-weight:bold}input{width:58px;background:#191b19}input.long,select{width:98%}#picture{width:100%;object-fit:contain;max-height:310px;background:#161716}#info,#msg{padding:6px 0;line-height:1.5;overflow-wrap:anywhere}#msg{color:#fad18a}#inks button{border-left:9px solid}p{margin:6px 0;line-height:1.5}#view{padding-bottom:12px}
+@media(min-width:760px){main{max-width:1180px;margin:auto;padding:24px 24px 60px 55%;height:auto}#view{position:fixed;left:3%;top:5%;width:48%;max-height:90vh;overflow:auto}#picture{max-height:58vh}body{font-size:14px}}
+</style></head><body><main>
+<div id="view"><h1>Tinta. &nbsp; <small>0.4 / SERIGRAFÍA LOCAL</small></h1>
+<img id="picture" alt="Vista de la plancha"><div id="info">Carga una imagen o prueba la carta de tintas.</div>
+<div><button id="originalView">Original</button><button id="proof">Simular tintas</button><button id="positive">Plancha</button></div>
+<p>Prenda HEX <input id="cloth" style="width:90px" value="#111111"><button id="dark">Negra</button><button id="light">Blanca</button></p>
+<div id="inks"></div><div id="msg"></div>
+<button id="demo">Carta de prueba</button><button id="load" class="go">Preparar capas</button><button id="undo">Deshacer ajuste</button></div>
+<section><h2>01 &nbsp; ORIGINAL</h2>
+<button id="duplicate">Duplicar archivo</button><button id="reset">Restaurar imagen</button>
+<p>Tolerancia <input id="tol" value="55"> / muestra superior izquierda</p>
+<button id="erase">Quitar fondo global</button><button id="edge">Solo bordes conectados</button>
+<button id="base">Usar como base</button><button id="prepare">Preparar copia con capas</button><button id="layers">Crear capas en PS</button><button id="delete">Eliminar capas creadas</button></section>
+<section><h2>02 &nbsp; TINTAS PLANAS</h2>
+<select id="count"><option value="0">Automático · hasta 8 tintas</option></select>
+<button id="detect">Detectar paleta</button><button id="spot" class="go">Separar tintas</button>
+<p>Colores HEX editables, separados por espacios</p><input class="long" id="colors" value="#e54d30 #17244e">
+<button id="manual">Usar estos colores</button><button id="clear">Eliminar canales del panel</button></section>
+<section><h2>03 &nbsp; SEPARACIÓN</h2>
+<p>Base · cobertura % <input id="strength" value="100"> Retracción px <input id="choke" value="0"></p>
+<p>CMYK · negro % <input id="black" value="100"> Límite % <input id="limit" value="300"></p>
+<p>Base en sombras % <input id="shadow" value="0"></p><small>Fotorealismo · 0 sigue el brillo, 100 cubre toda la silueta. Vuelve a generar para aplicar.</small>
+<select id="mode"></select><button id="run" class="go">Generar separación</button>
+<p>Fondo personalizado <input id="bg" style="width:90px" value="#ffffff"></p>
+<small>El duotono y el rango usan el primer HEX. Las escalas usan la paleta editable.</small></section>
+<section><h2>04 &nbsp; COLOR · PLANCHA ACTIVA</h2>
+<div id="wheel" style="width:200px;height:200px;position:relative;margin:10px auto"></div>
+<small>Elige un tono para aislarlo por rango. El centro selecciona gris.</small><p id="tone"></p>
+<button id="range">Rango de color</button>
+<p>Niveles <input id="low" value="0"> a <input id="high" value="255"></p>
+<p>Curva · salida al 25, 50 y 75 %</p><input id="q1" value="64"><input id="q2" value="128"><input id="q3" value="192"><p>Gamma <input id="gamma" value="1"> </p>
+<button id="apply">Aplicar niveles y curva</button>
+<p>Fusionar con nº <input id="other" value="2"><button id="merge">Fusionar canales</button></p></section>
+<section><h2>05 &nbsp; TRAMAS</h2>
+<select id="shape"><option>Redonda</option><option>Elipse</option><option>Diamante</option><option>Línea</option><option>Cuadrada</option><option>Cruz</option></select>
+<p>DPI <input id="dpi" value="300"> LPI <input id="lpi" value="55"> ° <input id="angle" value="23"></p>
+<p>Desfase X / Y % <input id="px" value="50"> <input id="py" value="50"></p>
+<button id="angles">Ángulos CMYK · OFF</button><button id="rotate">+30° por tinta · OFF</button><button id="phase">Interlock · OFF</button>
+<p>Umbral sólido <input id="threshold" value="128"></p>
+<button id="dots" class="go">Positivo tramado</button><button id="solid">Positivo sólido</button><button id="off">Eliminar tramas</button>
+<p>Nombre para guías (A–Z, 0–9)</p><input class="long" id="job" value="TINTA"><button id="marks">Guías + nombre · OFF</button></section>
+<section><h2>06 &nbsp; SALIDA</h2>
+<button id="proofSave">Guardar simulación PNG</button><button id="psd">Guardar PSD con canales</button><button id="film">PSD de positivos</button><button id="palette">Paleta CSV</button>
+<select id="format"><option>PNG</option><option>PDF</option><option>TIFF</option></select>
+<button id="export" class="go">Exportar activa</button><button id="all">Todas las planchas</button><button id="paths">Restablecer rutas</button>
+<p><small>La vista muestra negro donde se imprime. Las guías amplían el papel. PSD con canales conserva tono continuo. PSD de positivos incluye las marcas activas.</small></p></section>
+</main><script src="motor.js"></script><script src="formatos.js"></script><script src="panel.js"></script></body></html>

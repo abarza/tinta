@@ -1,0 +1,47 @@
+name: Tinta release
+on:
+  push:
+    branches: [master]
+    paths: ['VERSION']
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  packages:
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          tag=$(cat VERSION)
+          if [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix canva --ignore-scripts
+      - run: npm test
+      - run: pip install Pillow PyMuPDF && (cd build && python ../tests/check.py)
+      - run: npm run build --prefix canva
+      - run: python release.py "$TAG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: build/release/*
+  publish:
+    needs: packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: packages
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.packages.outputs.tag }}
+        run: gh release create "$TAG" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Tinta $TAG" --notes "Paquetes experimentales de Photoshop UXP y Canva Design Editor. Ver README antes de cargar."

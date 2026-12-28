@@ -1,24 +1,57 @@
 # Tinta · beta 0.4
 
-Separación de color y preparación de positivos para serigrafía. El motor trabaja con tintas planas, bases para prendas oscuras y separaciones CMYK.
+Separación de colores para serigrafía en navegador, Photoshop y Canva.
 
-**Estado de publicación** · La guía está disponible. La carga del código y los paquetes de la beta está pendiente.
+**[Descargar Tinta para el taller · Windows y Mac](https://raw.githubusercontent.com/abarza/tinta/master/descargas/Tinta-Taller-0.4.zip)**
 
-## Prueba rápida en el taller
+Descomprime el ZIP y abre **Tinta.html** en Chrome o Edge. Funciona sin conexión. El panel experimental para Photoshop está en la carpeta plugin. Para probarlo, lee PRUEBA.txt. [Descargar el proyecto completo](https://github.com/abarza/tinta/archive/refs/heads/master.zip).
 
-Si ya tienes el paquete de escritorio, descomprímelo en un computador y abre `Tinta.html` con Chrome o Edge. La versión de navegador funciona sin conexión.
+En Fotorealismo puedes ajustar la base en sombras entre 0 % (según luminosidad) y 100 % (cobertura de la silueta). Vuelve a generar la separación tras cambiarla. Simular tintas muestra una aproximación en tono continuo sobre la prenda. Ángulos CMYK fija base 23°, C 15°, M 75°, Y 0° y K 45°.
 
-1. Pulsa **Carta de prueba**. Deberías ver cuatro tintas.
-2. Selecciona una tinta, pulsa **Positivo tramado** y exporta la plancha activa. Amplía el PNG para revisar los puntos.
-3. Prueba una copia de un PNG o JPG de hasta 16 megapíxeles. Para colores planos usa **Separar tintas**. Para ilustraciones con sombras elige **Fotorealismo**, ajusta **Base en sombras** al 50 % y pulsa **Generar separación**.
-4. Compara **Original**, **Simular tintas** y **Plancha**. La simulación es orientativa. Antes de grabar una matriz, imprime al 100 % y comprueba tamaño, registro y detalles finos.
+[Enviar comentarios de la prueba](https://github.com/abarza/tinta/issues/new/choose). Evita publicar archivos de clientes.
 
-## Photoshop y Canva
+## Prueba rápida
 
-El panel UXP para Photoshop 27 o posterior sigue pendiente de prueba en el programa real. Usa una copia RGB de 8 bits. En Adobe UXP Developer Tool elige **Add Plugin**, selecciona `plugin/manifest.json` y pulsa **Load**. En el panel Tinta elige **Preparar copia con capas**. Al abrir un PSD de positivos, revisa las planchas en Canales.
+1. Pulsa Carta de prueba. Aparecerán cuatro tintas. Selecciona una y comprueba que la cobertura disminuye en la mitad inferior.
+2. Abre un PNG transparente o JPG. Límite de 16 megapíxeles. Empieza con imágenes pequeñas. El procesamiento es síncrono y puede demorar.
+3. Si el fondo es uniforme, elige Solo bordes conectados. La muestra se toma de la esquina superior izquierda. El método global también borra zonas internas. Restaurar vuelve al original cargado.
+4. Elige un número de tintas y pulsa Separar tintas. Para fijar los colores, edita los HEX y pulsa Usar estos colores. Generar separación reemplaza las planchas en memoria. Guarda antes de cambiar de proceso.
+5. Selecciona una tinta. Ajusta niveles y curva, o fusiona por máxima cobertura. Deshacer revierte solo el último ajuste o fusión.
+6. Ajusta DPI, LPI y ángulo. Vuelve a pulsar Positivo tramado para refrescar la vista tras editar campos. +30° rota por tinta. Interlock desplaza las tramas alternas según X e Y, inicialmente media celda. Para una tinta plana prueba Positivo sólido. Eliminar tramas recupera el tono continuo.
+7. Guías + nombre agrega margen y cuatro cruces. Identifica la tinta por número y HEX. El nombre admite 18 caracteres alfanuméricos y espacios. Los textos se recortan en imágenes muy estrechas.
+8. Exporta la activa o todas. El navegador puede pedir permiso para varias descargas. Imprime al 100 %, sin ajustar a página. El DPI modifica el tamaño físico sin remuestrear. Revisa a tamaño real, ya que la miniatura puede mostrar muaré. El PDF contiene una imagen de 8 bits por plancha.
 
-La app de Canva requiere conexión. Lee la imagen seleccionada y sube a Canva los positivos que insertas. La creación de páginas en lote de la versión 0.4 se ha probado con una API simulada.
+## Panel de Photoshop 27 o posterior · experimental
 
-## Enviar comentarios
+Usa Adobe UXP Developer Tool, Add Plugin, elige plugin/manifest.json y pulsa Load con Photoshop abierto. Trabaja en una copia RGB de 8 bits. Duplicar archivo en Photoshop duplica el documento. Preparar capas lee el compuesto visible. Crear capas en PS agrega una capa de color por máscara continua al documento preparado. Eliminar capas creadas solo apunta a las creadas por esta sesión y puede borrar ediciones hechas en ellas. Eliminar canales del panel limpia únicamente la memoria de Tinta. Las carpetas elegidas duran hasta restablecer rutas o cerrar el panel. La aplicación Adobe tiene sus propios requisitos de cuenta.
 
-Abre un [informe de prueba](https://github.com/abarza/tinta/issues/new). Incluye el sistema operativo, la versión de Photoshop o del navegador, los pasos, el resultado esperado y lo que ocurrió. Este repositorio es público. Evita incluir datos privados o diseños de clientes.
+## Diferencias y validación pendiente
+
+- El PSD con canales genera un compuesto RGB sobre blanco más canales adicionales con información de tinta directa. No conserva las capas originales ni aplica tramas o marcas. Comprobar en Photoshop los colores, la polaridad y el tipo de canal. No reemplaces el original.
+- Spot usa agrupación RGB sobre una muestra y asignación al color más cercano. Automático estima entre 1 y 8 tintas. Puede omitir detalles pequeños. Los fondos, bases y escalas son aproximaciones. Las bases usan la opacidad, por lo que una imagen opaca genera un rectángulo completo. Multifondo agrega una base. Círculo cromático clasifica en ocho tonos y tres neutros, con una rueda de muestras que cambia el primer HEX.
+- Fotorealismo es una separación CMYK matemática con base según brillo máximo. No hay perfil de imprenta, compensación de ganancia de punto ni calibración de malla. No se ha demostrado equivalencia con separaciones comerciales. Pantalla y producción requieren pruebas distintas.
+- La versión web admite PNG y JPG. Duplicar genera un PSD acoplado. No interactúa con Photoshop. El panel UXP no se ha ejecutado en Photoshop. La interfaz está en español.
+- Pruebas locales con DOM simulado, 14 modos, seis puntos, ajuste, fusión, fondos, restauración y exportaciones. El ejemplo incluye una carta de 640 × 400, cuatro canales adicionales en PSD y su primera plancha con marcas a 300 DPI. PNG, PDF y TIFF dieron píxeles idénticos. Prueba básica en Chromium. Sin impresión de prueba.
+
+## Privacidad
+
+El manifiesto solicita acceso a archivos por selección. No incluye red, portapapeles, analítica, cuentas, servicios ni actualizador. La herramienta no guarda las sesiones. Guarda los resultados antes de cerrar.
+
+## Cambios de 0.4
+
+- Preparar copia con capas duplica el documento activo, lee el compuesto y crea una capa por tinta sobre la copia. Comprueba la copia antes de editar o guardar. Si Photoshop interrumpe el proceso, la copia puede quedar a medio preparar.
+- Fotorealismo permite ajustar la base entre 0 y 100 % y retraerla de 0 a 8 píxeles. La retracción usa un filtro mínimo cuadrado. Puede borrar detalles delgados. Empieza por 0 px.
+- Negro controla la fracción del negro común extraída a K. El límite de tinta reduce CMY proporcionalmente y conserva K. Excluye la base. El valor inicial de 300 % es experimental. Vuelve a generar la separación al cambiar los parámetros.
+- PSD de positivos exporta las máscaras finales sobre un compuesto blanco. En Photoshop revisa Canales aunque la imagen se vea en blanco. PNG, TIFF y PDF son alternativas para imprimir una plancha individual.
+
+## Desarrollo y pruebas
+
+Desde la raíz del repositorio, ejecuta `node build.cjs` para producir el HTML autónomo. Usa Node 20 o superior y `npm test` para verificar el motor, el controlador de interfaz y el adaptador de Photoshop con objetos simulados. Con Pillow y PyMuPDF instalados, ejecuta `cd build` y luego `python ../tests/check.py` para comparar el primer canal del PSD de positivos con los píxeles de PNG, TIFF y PDF. La carpeta build se regenera y queda fuera de Git.
+
+Pendiente antes de producción en Windows y macOS: cargar el panel en Photoshop, verificar con un PSD transparente y otro acoplado, revisar el tipo de tinta directa, medir la impresión y comparar registro y ganancia de punto con una prueba física.
+
+## Canva y versiones
+
+La privacidad local descrita arriba corresponde a Photoshop y HTML. Canva necesita conexión y la plancha se sube a la cuenta al pulsar Insertar. El ZIP de Canva incluye instrucciones y app.js. No admite exportación PSD ni capas de Photoshop.
+
+Para construir las tres versiones desde las fuentes, usa Node 24 y Python 3. Ejecuta npm ci --prefix canva --ignore-scripts, npm test, npm run build --prefix canva y python release.py v0.4.0. El directorio build/release contiene los paquetes. En GitHub, enviar el tag v0.4.0 activa .github/workflows/release.yml. El flujo publica una versión preliminar tras las pruebas. La publicación en GitHub no registra la app en Canva.

@@ -1,0 +1,1 @@
+export function mount():{status:HTMLElement,bind(id:string,fn:()=>Promise<string>):void,start(w:number,h:number,a:Uint8Array):void,batch():{name:string,read:()=>[number,number,Uint8Array,number]}[],current():[number,number,Uint8Array,number]}

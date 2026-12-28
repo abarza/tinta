@@ -1,0 +1,9 @@
+{
+  "name": "tinta-local",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs && node tests/motor.cjs && cd plugin && node ../tests/uxp.cjs && node ../tests/validar.cjs"
+  }
+}
