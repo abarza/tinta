@@ -1,4 +1,4 @@
-# Tinta 0.4 · Canva Design Editor
+# Tinta 0.4.1 · Canva Design Editor
 
 Descomprime el paquete. En https://www.canva.com/developers/ crea una app de prueba, activa Design Editor y configura permisos de lectura y escritura de contenido y recursos privados (canva:design:content:read, canva:design:content:write, canva:asset:private:read y canva:asset:private:write). En la opción para cargar el paquete JavaScript, selecciona app.js y abre Preview. No hace falta publicarla en el marketplace.
 

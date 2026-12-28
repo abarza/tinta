@@ -1,10 +1,18 @@
-# Tinta · beta 0.4
+# Tinta · beta 0.4.1
 
 Separación de colores para serigrafía en navegador, Photoshop y Canva.
 
-**[Descargar Tinta para el taller · Windows y Mac](https://raw.githubusercontent.com/abarza/tinta/master/descargas/Tinta-Taller-0.4.zip)**
+**[Instalar en Photoshop · Windows y macOS](https://github.com/abarza/tinta/releases/download/v0.4.1/Tinta-Photoshop-v0.4.1.ccx)** · **[Descargar para el navegador](https://github.com/abarza/tinta/releases/download/v0.4.1/Tinta-Web-v0.4.1.html)**
 
-Descomprime el ZIP y abre **Tinta.html** en Chrome o Edge. Funciona sin conexión. El panel experimental para Photoshop está en la carpeta plugin. Para probarlo, lee PRUEBA.txt. [Descargar el proyecto completo](https://github.com/abarza/tinta/archive/refs/heads/master.zip).
+### Photoshop 27 o posterior
+
+1. Guarda el trabajo y cierra Photoshop. Abre Creative Cloud de escritorio.
+2. Haz doble clic en el archivo CCX. Si aparece un aviso de confianza, comprueba que descargaste Tinta de este repositorio y confirma la instalación.
+3. Abre Photoshop y busca Tinta en el menú Plugins. Prueba con una copia RGB de 8 bits.
+
+Si el equipo no reconoce el CCX, descarga el HTML y ábrelo con Chrome o Edge. También puedes usar cualquiera de los ZIP de escritorio de la [versión beta](https://github.com/abarza/tinta/releases/tag/v0.4.1). Descomprime y abre Tinta.html sin conexión.
+
+El instalador es experimental. El panel se prueba automáticamente con una API simulada y queda pendiente comprobarlo en Photoshop real.
 
 En Fotorealismo puedes ajustar la base en sombras entre 0 % (según luminosidad) y 100 % (cobertura de la silueta). Vuelve a generar la separación tras cambiarla. Simular tintas muestra una aproximación en tono continuo sobre la prenda. Ángulos CMYK fija base 23°, C 15°, M 75°, Y 0° y K 45°.
 
@@ -21,7 +29,7 @@ En Fotorealismo puedes ajustar la base en sombras entre 0 % (según luminosidad)
 7. Guías + nombre agrega margen y cuatro cruces. Identifica la tinta por número y HEX. El nombre admite 18 caracteres alfanuméricos y espacios. Los textos se recortan en imágenes muy estrechas.
 8. Exporta la activa o todas. El navegador puede pedir permiso para varias descargas. Imprime al 100 %, sin ajustar a página. El DPI modifica el tamaño físico sin remuestrear. Revisa a tamaño real, ya que la miniatura puede mostrar muaré. El PDF contiene una imagen de 8 bits por plancha.
 
-## Panel de Photoshop 27 o posterior · experimental
+## Cargar desde el código fuente (solo desarrollo)
 
 Usa Adobe UXP Developer Tool, Add Plugin, elige plugin/manifest.json y pulsa Load con Photoshop abierto. Trabaja en una copia RGB de 8 bits. Duplicar archivo en Photoshop duplica el documento. Preparar capas lee el compuesto visible. Crear capas en PS agrega una capa de color por máscara continua al documento preparado. Eliminar capas creadas solo apunta a las creadas por esta sesión y puede borrar ediciones hechas en ellas. Eliminar canales del panel limpia únicamente la memoria de Tinta. Las carpetas elegidas duran hasta restablecer rutas o cerrar el panel. La aplicación Adobe tiene sus propios requisitos de cuenta.
 
@@ -54,4 +62,4 @@ Pendiente antes de producción en Windows y macOS: cargar el panel en Photoshop,
 
 La privacidad local descrita arriba corresponde a Photoshop y HTML. Canva necesita conexión y la plancha se sube a la cuenta al pulsar Insertar. El ZIP de Canva incluye instrucciones y app.js. No admite exportación PSD ni capas de Photoshop.
 
-Para construir las tres versiones desde las fuentes, usa Node 24 y Python 3. Ejecuta npm ci --prefix canva --ignore-scripts, npm test, npm run build --prefix canva y python release.py v0.4.0. El directorio build/release contiene los paquetes. En GitHub, enviar el tag v0.4.0 activa .github/workflows/release.yml. El flujo publica una versión preliminar tras las pruebas. La publicación en GitHub no registra la app en Canva.
+Para construir las tres versiones desde las fuentes, usa Node 24 y Python 3. Ejecuta npm ci --prefix canva --ignore-scripts, npm test, npm run build --prefix canva y python release.py v0.4.1. El directorio build/release contiene los paquetes. En GitHub, enviar el tag v0.4.1 activa .github/workflows/release.yml. El flujo publica una versión preliminar tras las pruebas. La publicación en GitHub no registra la app en Canva.

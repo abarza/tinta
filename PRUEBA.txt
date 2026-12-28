@@ -1,4 +1,4 @@
-Tinta 0.4 / Prueba de taller
+Tinta 0.4.1 / Prueba de taller
 
 Descomprime el paquete en un computador. Abre Tinta.html con Chrome o Edge.
 Pulsa Carta de prueba. Deberías ver cuatro tintas. Elige una, pulsa Positivo
@@ -9,8 +9,9 @@ colores planos. Para ilustraciones, elige Fotorealismo, Base en sombras al
 50 % y Generar separación. Compara Original, Simular tintas y Plancha.
 
 Opcional para Photoshop 27 o posterior
-En Adobe UXP Developer Tool usa Add Plugin, selecciona plugin/manifest.json
-y pulsa Load. Abre una copia RGB de 8 bits y pulsa Preparar copia con capas.
+Cierra Photoshop. Abre Tinta.ccx con doble clic y confirma en Creative Cloud.
+Abre Photoshop, busca Tinta en Plugins y abre una copia RGB de 8 bits.
+Pulsa Preparar copia con capas.
 Comprueba capas y canales. El panel todavía requiere validación en Photoshop.
 No sobrescribas el original. Imprime una prueba al 100 % y verifica tamaño,
 registro y detalles antes de grabar una matriz.

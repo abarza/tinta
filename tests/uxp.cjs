@@ -17,7 +17,8 @@ const ps={app:{activeDocument:doc},core:{executeAsModal:fn=>fn()},imaging:{
  async putPixels(o){assert.equal(o.documentID,2);records.push(o.imageData.b)}
 }}
 const env=vm.createContext({require:n=>n==='photoshop'?ps:{},btoa,document:{getElementById:k=>els[k],createElement:element}})
-for(const n of ['motor','formatos','panel'])vm.runInContext(fs.readFileSync(n+'.js','utf8'),env)
+if(process.argv.includes('--packaged')) vm.runInContext(fs.readFileSync(0,'utf8'),env)
+else for(const n of ['motor','formatos','panel'])vm.runInContext(fs.readFileSync(n+'.js','utf8'),env)
 ;(async()=>{
  await els.prepare.onclick()
  assert.equal(els.msg.textContent,'')

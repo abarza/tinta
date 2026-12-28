@@ -44,4 +44,16 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.packages.outputs.tag }}
-        run: gh release create "$TAG" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Tinta $TAG" --notes "Paquetes experimentales de Photoshop UXP y Canva Design Editor. Ver README antes de cargar."
+        run: |
+          cat > notes.md <<EOF
+          **[Descargar para Photoshop (Mac y Windows)](https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Tinta-Photoshop-$TAG.ccx)**
+
+          1. Cierra Photoshop y abre Creative Cloud de escritorio.
+          2. Haz doble clic en el archivo CCX y confirma la instalación.
+          3. Abre Photoshop 27 o posterior y busca Tinta en Plugins.
+
+          **[Probar sin Photoshop](https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Tinta-Web-$TAG.html)** · Descarga el HTML y ábrelo en Chrome o Edge.
+
+          Los dos ZIP de escritorio incluyen ambas opciones y una guía. El ZIP de Canva es para desarrolladores. El panel de Photoshop está en beta y requiere validación en taller. Usa una copia de tu diseño.
+          EOF
+          gh release create "$TAG" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Tinta $TAG · Beta" --notes-file notes.md
